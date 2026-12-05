@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TERA — Build. Create. Compete.">
+  <title>TERA Robotics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #e4eaf0;
+      --muted: #aebfce;
+      --rule: #41586b;
+      --paper: #17232f;
+      --blue: #9ed3fb;
+      --canvas: #101820;
+      --blueprint: #14283a;
+      --field: #0f1922;
+      --mono: "DM Mono", monospace;
+      --grid:
+        linear-gradient(90deg, #7ba9ce30 1px, transparent 1px),
+        linear-gradient(#7ba9ce30 1px, transparent 1px);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--grid) 0 0 / 24px 24px, var(--canvas);
+      color: var(--ink);
+      font: 1rem/1.6 Inter, system-ui, sans-serif;
+    }
+
+    main, .nav, .footer-inner {
+      width: min(1080px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    .nav, .footer-inner, nav, .actions, .section-heading {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .6rem 1.1rem;
+    }
+
+    .nav, .footer-inner {
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+
+    .nav, .section { border-bottom: 1px solid var(--rule); }
+    .section { padding-block: clamp(2rem, 6vw, 4rem); }
+
+    .hero, .paper-grid, .goal-board, .contact-layout, .donate-paper {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .hero { align-items: center; }
+    h1, h2, h3 { margin: 0 0 .65rem; line-height: 1.15; }
+    h1 { font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: -.06em; }
+    h2 { font-size: clamp(1.65rem, 4vw, 2.4rem); letter-spacing: -.025em; }
+    h3 { font-size: 1.2rem; }
+    p, ul { margin: 0 0 .9rem; }
+    a { color: var(--blue); }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    nav a, .wordmark, .button { text-decoration: none; }
+    nav a:hover, .wordmark:hover, .button:hover { text-decoration: underline; }
+
+    .blueprint-card, .paper, .goal-note, .receipt {
+      min-width: 0;
+      padding: clamp(1rem, 3vw, 1.6rem);
+      border: 1px solid var(--rule);
+      background: var(--paper);
+    }
+
+    .blueprint-card {
+      margin: 0;
+      background: var(--grid) 0 0 / 18px 18px, var(--blueprint);
+      border-color: #547692;
+    }
+
+    .robot-sketch svg { display: block; width: 100%; height: auto; }
+    .robot-sketch path[stroke="#000000"] { stroke: var(--blue); }
+    figcaption { border-top: 1px solid var(--rule); padding-top: .6rem; margin-top: .6rem; }
+
+    .wordmark, .card-label, figcaption, .hero-note, .stamp, .check,
+    .paper-tag, .caption, .footer-note, .receipt-top {
+      color: var(--muted);
+      font: .8rem/1.5 var(--mono);
+      letter-spacing: .04em;
+    }
+
+    .section-heading { margin-bottom: 1rem; }
+    .section-heading h2, .section-heading p, .footer-note { margin: 0; }
+    .stamp { border: 1px solid var(--rule); padding: .15rem .4rem; }
+    .check, .paper-tag { display: block; margin-bottom: .55rem; }
+    .small-card { grid-column: 1 / -1; }
+    .hand-note { border-left: 2px solid var(--rule); padding-left: .75rem; }
+
+    .photo-placeholder {
+      min-height: 9rem;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      border: 1px dashed var(--rule);
+      margin-bottom: .7rem;
+    }
+
+    .receipt { background: var(--blueprint); align-self: start; }
+    .paper :last-child, .goal-note :last-child { margin-bottom: 0; }
+
+    .button {
+      display: inline-block;
+      padding: .5rem .85rem;
+      border: 1px solid var(--blue);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .button.dark { background: var(--blue); color: var(--canvas); }
+    .contact-lines { overflow-wrap: anywhere; }
+    .contact-lines span { display: block; font: .8rem var(--mono); }
+    .contact-form label { display: block; margin-bottom: .7rem; }
+
+    .contact-form input, .contact-form textarea {
+      display: block;
+      width: 100%;
+      padding: .55rem;
+      background: var(--field);
+      border: 1px solid #6b859a;
+      margin-top: .2rem;
+      font: inherit;
+      color: var(--ink);
+    }
+
+    .contact-form textarea { resize: vertical; }
+    .form-status:empty { display: none; }
+
+    @media (max-width: 620px) {
+      .hero, .paper-grid, .goal-board, .contact-layout, .donate-paper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="wordmark" href="#home">T.E.R.A.</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#goals">Goals</a>
+      <a href="#donate">Donate</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero section">
+      <div class="hero-copy">
+        <p class="hero-note"><a href="https://frhs.egusd.net/">Franklin High School</a> / Est. 2026</p>
+        <h1>TERA Robotics</h1>
+        <p>We build robots and help students get interested in engineering and computer science.</p>
+        <div class="actions">
+          <a class="button dark" href="#about">About the team</a>
+          <a class="button paper" href="#donate">Support the team</a>
+        </div>
+      </div>
+
+      <figure class="blueprint-card">
+        <div class="card-label">FIG. 01</div>
+        <div class="robot-sketch">
+          <svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 675 390" preserveAspectRatio="xMidYMid meet" version="1.0" aria-label="TERA robot illustration" role="img">
+            <g transform="matrix(1, 0, 0, 1, 47, 6)">
+              <g fill="none" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4">
+                <path transform="matrix(1.182468, -0.960904, 0.960904, 1.182468, 111.055674, 150.886305)" d="M -0.000403608 2.999573 L 149.891161 2.999734" stroke="#000000" stroke-width="6"/>
+                <path transform="matrix(0.944892, -1.195302, 1.195302, 0.944892, 337.179661, 221.63386)" d="M -0.0000859657 3.000117 L 177.305619 3.000403" stroke="#000000" stroke-width="6"/>
+                <path transform="matrix(-1.523669, 0, 0, -1.523669, 510.470409, 11.934685)" d="M 0.00108859 3.00026 L 143.930466 3.00026" stroke="#000000" stroke-width="6"/>
+                <path transform="matrix(-1.523669, 0, 0, -1.523669, 488.479162, 42.813123)" d="M -0.000857385 2.999953 L 150.28909 2.999953" stroke="#000000" stroke-width="6"/>
+                <path transform="matrix(0.756764, -1.322451, 1.322451, 0.756764, 137.048767, 298.378834)" d="M 0.00022997 2.999494 L 198.42786 3.000429" stroke="#000000" stroke-width="6"/>
+                <path transform="matrix(0.482607, -1.445219, 1.445219, 0.482607, 402.233777, 291.149919)" d="M 0.000235238 3.000529 L 169.732789 3.000452" stroke="#000000" stroke-width="6"/>
+                <path transform="matrix(0.932402, -1.205071, 1.205071, 0.932402, 43.28387, 253.64248)" d="M -0.00115306 3.000357 L 84.64167 3.001002" stroke="#000000" stroke-width="6"/>
+                <path transform="matrix(0.971968, -1.173391, 1.173391, 0.971968, 255.979452, 305.922309)" d="M -0.000666279 3.000872 L 83.610158 2.999634" stroke="#000000" stroke-width="6"/>
+                <path transform="matrix(1.39627, -0.609916, 0.609916, 1.39627, 340.157247, 324.415023)" d="M 0.000343263 3.001321 L 144.233107 3.000371" stroke="#000000" stroke-width="6"/>
+                <path transform="matrix(1.523669, 0, 0, 1.523669, 441.041126, 236.066964)" d="M 0.00120935 2.999177 L 67.162783 2.999177" stroke="#000000" stroke-width="6"/>
+                <path transform="matrix(1.523669, 0, 0, 1.523669, 316.816809, 258.80043)" d="M 20.968341 0.000230799 C 9.388051 0.000230799 0.00229908 17.100194 0.00229908 38.194421 C 0.00229908 59.291212 9.388051 76.391175 20.968341 76.391175 C 32.54863 76.391175 41.936946 59.291212 41.936946 38.194421 C 41.936946 17.100194 32.54863 0.000230799 20.968341 0.000230799 Z M 20.968341 0.000230799" stroke="#000000" stroke-width="5.906793"/>
+                <path transform="matrix(1.523669, 0, 0, 1.523669, 456.540181, 216.292672)" d="M 20.967871 0.000194675 C 9.390145 0.000194675 0.0018297 17.100158 0.0018297 38.194385 C 0.0018297 59.291176 9.390145 76.391139 20.967871 76.391139 C 32.548161 76.391139 41.936477 59.291176 41.936477 38.194385 C 41.936477 17.100158 32.548161 0.000194675 20.967871 0.000194675 Z M 20.967871 0.000194675" stroke="#000000" stroke-width="5.906793"/>
+                <path transform="matrix(1.500195, -0.266429, 0.266429, 1.500195, 23.708286, 233.734889)" d="M 23.318892 0.000925117 C 10.443054 0.000381936 0.00301906 9.332316 0.0026289 20.843775 C 0.00223873 32.355233 10.442242 41.687539 23.320604 41.688531 C 36.199414 41.686998 46.636925 32.354615 46.637315 20.843157 C 46.637705 9.331698 36.197702 -0.000607624 23.318892 0.000925117 Z M 23.318892 0.000925117" stroke="#000000" stroke-width="5.906793"/>
+                <path transform="matrix(1.134644, -1.016933, 1.016933, 1.134644, 211.947805, 292.665005)" d="M 23.267101 -0.0000235797 C 10.416709 -0.00141206 0.000387855 9.312047 0.000553454 20.797076 C 0.000719053 32.282105 10.417517 41.594134 23.266 41.593811 C 36.114482 41.593488 46.531002 32.28365 46.532547 20.796712 C 46.530473 9.309972 36.115584 -0.000346185 23.267101 -0.0000235797 Z M 23.267101 -0.0000235797" stroke="#000000" stroke-width="5.906793"/>
+                <path transform="matrix(-0.14257, -1.516985, 1.516985, -0.14257, 527.569039, 241.065273)" d="M 0.000484195 3.000771 L 151.766378 3.001136" stroke="#000000" stroke-width="6"/>
+                <path transform="matrix(1.500195, -0.266429, 0.266429, 1.500195, 77.278636, 159.726052)" d="M 21.086908 0.00360137 C 9.440156 0.00261812 -0.000308568 8.441898 -0.0003872 18.851992 C -0.000465831 29.262085 9.439542 37.700742 21.086742 37.699201 C 32.730969 37.699736 42.171434 29.260455 42.171513 18.850362 C 42.171143 8.442793 32.731583 0.00161212 21.086908 0.00360137 Z M 21.086908 0.00360137" stroke="#000000" stroke-width="5.906793"/>
+                <path transform="matrix(1.500195, -0.266429, 0.266429, 1.500195, 278.317584, 200.673104)" d="M 22.141317 0.00482983 C 9.913734 0.00484584 0.0000953993 8.865235 0.00122991 19.796309 C -0.000159792 30.726936 9.911655 39.587881 22.141762 39.588314 C 34.369344 39.588298 44.280459 30.72746 44.281848 19.796834 C 44.280714 8.865759 34.368899 0.00481382 22.141317 0.00482983 Z M 22.141317 0.00482983" stroke="#000000" stroke-width="5.906793"/>
+                <path transform="matrix(1.517338, 0.138762, -0.138762, 1.517338, 126.236052, 304.288365)" d="M 0.000325013 2.999618 L 142.465672 3.000112" stroke="#000000" stroke-width="6"/>
+                <path transform="matrix(1.523669, 0, 0, 1.523669, 113.940961, 234.404249)" d="M 20.968897 -0.00125051 C 9.388607 -0.00125051 0.000291951 17.101276 0.000291951 38.195503 C 0.000291951 59.289731 9.388607 76.389694 20.968897 76.389694 C 32.549187 76.389694 41.934939 59.289731 41.934939 38.195503 C 41.934939 17.101276 32.549187 -0.00125051 20.968897 -0.00125051 Z M 20.968897 -0.00125051" stroke="#000000" stroke-width="5.906793"/>
+                <path transform="matrix(0.249976, -1.503024, 1.503024, 0.249976, 251.920193, 215.53841)" d="M -0.00042357 3.000352 L 139.00559 2.99897" stroke="#000000" stroke-width="6"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <figcaption>A crude draft of a robot made in canva by our lovely VP</figcaption>
+      </figure>
+    </section>
+
+    <section id="about" class="section about">
+      <div class="section-heading">
+        <span class="stamp">01</span>
+        <div>
+          <h2>About TERA</h2>
+        </div>
+      </div>
+
+      <div class="paper-grid">
+        <article class="paper sheet tilt-left">
+          <span class="paper-tag">ABOUT US</span>
+          <h3>What we do</h3>
+          <p>
+            We are a group of students who teach more students about technology, engineering, robotics, and artificial intelligence. We help fund, educate, and mentor students to build robots, compete in competitions, and learn about STEM.
+          </p>
+          <div class="hand-note">TERA stands for Technology, Engineering, Robotics, and Automation.</div>
+        </article>
+
+        <article class="paper photo-card tilt-right">
+          <div class="photo-placeholder">
+            <span>TEAM PHOTO</span>
+            <small>Photo coming soon</small>
+          </div>
+          <p class="caption">TERA / TEAM / 2026</p>
+        </article>
+
+        <article class="paper small-card">
+          <span class="paper-tag">OUR APPROACH</span>
+          <ul>
+            <li>Teach students engineering and computer science fundamentals</li>
+            <li>Guide club wide projects</li>
+            <li>Fund and mentor student personal projects</li>
+            <li>Compete in competitions</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="goals" class="section goals">
+      <div class="section-heading">
+        <span class="stamp">02</span>
+        <div>
+          <h2>Goals &amp; Objectives</h2>
+        </div>
+      </div>
+
+      <div class="goal-board">
+        <div class="goal-note one">
+          <span class="check">01</span>
+          <h3>Take our first steps</h3>
+          <p>Because it is TERA's first year, we want to set up a system in order to be successful in future school years.</p>
+        </div>
+        <div class="goal-note two">
+          <span class="check">02</span>
+          <h3>Establish a curriculum</h3>
+          <p>Similar to our other goal, a curriculum would help streamline the process of teaching brand new students.</p>
+        </div>
+        <div class="goal-note three">
+          <span class="check">03</span>
+          <h3>Compete and improve</h3>
+          <p>Compete in engineering, computer science, and aerospace competitions to challenge our members' skills.</p>
+        </div>
+        <div class="goal-note four">
+          <span class="check">04</span>
+          <h3>Spread the love of STEM</h3>
+          <p>Present, host workshops, and do fun competitions in order to inspire future generations and nurture a love for STEM.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="donate" class="section donate">
+      <div class="donate-paper paper">
+        <div class="donate-copy">
+          <h2>Support the team</h2>
+          <p>
+            Donations help cover parts, tools, and competition costs. We are fiscally sponsored by hack club (a 501(c)(3) non-profit organization) so the entirety of your donation goes toward our students in one way or another.
+          </p>
+          <a class="button dark large" href="https://hcb.hackclub.com/donations/start/technology-engineering-robotics-automation-club-at-franklin-high-school-vex-robotics">Donate to TERA :)</a>
+        </div>
+
+        <div class="receipt">
+          <h3 class="receipt-top">WHAT DONATIONS FUND</h3>
+          <ul>
+            <li>Compeition costs</li>
+            <li>Parts and materials</li>
+            <li>Tools and equipment</li>
+            <li>Events and travel</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="section-heading">
+        <span class="stamp">03</span>
+          <h2>Contact Us</h2>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-card paper tilt-left">
+          <h3>Reach out to our team</h3>
+          <p>For sponsorships, partnerships, or general questions, please feel free to reach out to us.</p>
+          <div class="contact-lines">
+            <p><span>Email</span> ksh@butteroverflow.me</p>
+            <p><span>Instagram</span> @frhs.tera</p>
+          </div>
+        </div>
+
+        <form class="paper contact-form" id="contact-form">
+          <label>Name<input type="text" name="name" placeholder="Your name" required></label>
+          <label>Email<input type="email" name="email" placeholder="awesomeperson@example.com" required></label>
+          <label>Message<textarea name="message" rows="5" placeholder="How can we help?" required></textarea></label>
+          <button class="button dark" type="submit">Send Message</button>
+          <p id="form-status" class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <a class="wordmark" href="#home">T.E.R.A</a>
+      </div>
+      <p class="footer-note">TERA ROBOTICS / 2026</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
